@@ -1,0 +1,29 @@
+# Netlify configuration for netlify-app (set Base directory to "netlify-app" in Netlify UI)
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[dev]
+  command = "npm run dev"
+  targetPort = 5173
+  port = 8888
+  autoLaunch = false
+
+# Basic security headers for static frontend assets
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# SPA fallback routing so React handles unknown routes without breaking /.netlify/functions/*
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
